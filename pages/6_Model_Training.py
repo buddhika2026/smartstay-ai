@@ -60,6 +60,12 @@ if st.button("🚀 Start Training Pipeline", type="primary"):
             st.exception(e)
 
 if st.session_state.get("training_completed", False):
+    st.success(
+        "**🎉 Training Complete!**\n\n"
+        "The latest model has been successfully trained and evaluated. "
+        "You can now download the updated production pipeline (`.joblib`) and the evaluation "
+        "artefacts (metrics, confusion matrix, ROC/PR curves) below."
+    )
     st.subheader("📥 Download Artefacts")
     
     col1, col2 = st.columns(2)
