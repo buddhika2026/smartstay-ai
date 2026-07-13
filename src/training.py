@@ -260,7 +260,7 @@ def tune_model(
 def save_pipeline(pipeline: Pipeline) -> None:
     """Persist the production pipeline with joblib."""
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    joblib.dump(pipeline, PIPELINE_PATH)
+    joblib.dump(pipeline, PIPELINE_PATH, compress=3)
     logger.info("Pipeline saved to %s", PIPELINE_PATH)
 
 

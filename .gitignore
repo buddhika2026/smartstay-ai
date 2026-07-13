@@ -35,6 +35,7 @@ build/
 
 # Models (large files — optionally track with Git LFS)
 models/*.joblib
+!models/smartstay_pipeline.joblib
 
 # Temporary
 *.log

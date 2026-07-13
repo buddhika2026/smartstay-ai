@@ -52,8 +52,8 @@ logging.basicConfig(
 logger = logging.getLogger("smartstay.train")
 
 
-def main() -> None:
-    """Execute the full training pipeline."""
+def run_training_pipeline() -> None:
+    """Execute the full training pipeline without system exit."""
     start = time.time()
 
     # ── 1. Load Dataset ──
@@ -78,7 +78,7 @@ def main() -> None:
     if report.schema_errors:
         for err in report.schema_errors:
             logger.error("Schema error: %s", err)
-        sys.exit(1)
+        raise ValueError(f"Schema errors found: {report.schema_errors}")
 
     if report.suspicious_values:
         for warn in report.suspicious_values:
@@ -101,7 +101,7 @@ def main() -> None:
     unmapped = df[TARGET_COLUMN].isna().sum()
     if unmapped:
         logger.error("%d rows have unmapped target values — aborting.", unmapped)
-        sys.exit(1)
+        raise ValueError(f"{unmapped} rows have unmapped target values.")
 
     y = df[TARGET_COLUMN].astype(int)
 
@@ -265,6 +265,14 @@ def main() -> None:
     logger.info("Pipeline saved to: models/smartstay_pipeline.joblib")
     logger.info("=" * 60)
 
+
+def main() -> None:
+    """CLI entrypoint."""
+    try:
+        run_training_pipeline()
+    except Exception as e:
+        logger.error(e)
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
