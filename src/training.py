@@ -58,7 +58,7 @@ def get_candidate_models() -> dict[str, Any]:
             random_state=RANDOM_STATE
         ),
         "RandomForestClassifier": RandomForestClassifier(
-            n_estimators=200, random_state=RANDOM_STATE, n_jobs=-1
+            n_estimators=200, random_state=RANDOM_STATE, n_jobs=1
         ),
         "GradientBoostingClassifier": GradientBoostingClassifier(
             n_estimators=200, random_state=RANDOM_STATE
@@ -127,7 +127,7 @@ def train_all_models(
         # Cross-validation
         scoring = ["accuracy", "f1", "roc_auc", "precision", "recall"]
         cv_results = cross_validate(
-            pipeline, X_train, y_train, cv=cv, scoring=scoring, n_jobs=-1
+            pipeline, X_train, y_train, cv=cv, scoring=scoring, n_jobs=1
         )
         cv_scores = {
             f"cv_{m}_mean": round(float(np.mean(cv_results[f"test_{m}"])), 4)
@@ -241,7 +241,7 @@ def tune_model(
         cv=cv,
         scoring="f1",
         random_state=RANDOM_STATE,
-        n_jobs=-1,
+        n_jobs=1,
         refit=True,
         verbose=0,
     )
