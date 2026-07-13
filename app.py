@@ -149,7 +149,7 @@ with st.sidebar:
     st.markdown(f"{'✅' if dataset_ok else '❌'} Dataset {'loaded' if dataset_ok else 'missing'}")
     st.markdown(f"{'✅' if model_ok else '❌'} Model {'ready' if model_ok else 'not trained'}")
     st.divider()
-    st.caption("© 2025 SmartStay AI")
+    st.caption("© 2026 SmartStay AI")
 
 
 # ── Hero Section ──
