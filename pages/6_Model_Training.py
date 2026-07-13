@@ -15,32 +15,6 @@ from src.config import ARTIFACT_DIR, PIPELINE_PATH
 from src.training_script import run_training_pipeline
 
 
-def check_password() -> bool:
-    """Returns `True` if the user had the correct password."""
-    # Define a secure password via Streamlit secrets, or fallback for local dev
-    expected_password = st.secrets.get("TRAINING_PASSWORD", "admin123")
-    
-    def password_entered():
-        if st.session_state["training_password_input"] == expected_password:
-            st.session_state["password_correct"] = True
-            del st.session_state["training_password_input"]
-        else:
-            st.session_state["password_correct"] = False
-
-    if st.session_state.get("password_correct", False):
-        return True
-
-    st.text_input(
-        "Password",
-        type="password",
-        on_change=password_entered,
-        key="training_password_input",
-    )
-    
-    if "password_correct" in st.session_state and not st.session_state["password_correct"]:
-        st.error("😕 Password incorrect")
-        
-    return False
 
 
 def create_zip_archive(directory: Path) -> io.BytesIO:
@@ -66,10 +40,7 @@ st.write(
     "retraining pipeline using the latest dataset."
 )
 
-if not check_password():
-    st.stop()
-    
-st.success("Authentication successful.")
+
 
 st.info(
     "**Note:** Training triggered here executes completely in the current session. "
