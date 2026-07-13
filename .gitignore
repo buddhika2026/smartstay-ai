@@ -1,0 +1,49 @@
+# Byte-compiled / optimised
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Models (large files — optionally track with Git LFS)
+models/*.joblib
+
+# Temporary
+*.log
+*.tmp
+
+# Added exclusions
+.env.*
+.streamlit/secrets.toml
+credentials*.json
+token*.json
+.pytest_cache/
+.mypy_cache/
